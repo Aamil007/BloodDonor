@@ -1,59 +1,185 @@
-/* Custom styles for TNTJ Kanchi Blood App */
+/* TNTJ Kanchi Blood App - Enhanced Styles */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Custom animations */
 .donor-card {
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .donor-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 40px -10px rgba(230, 0, 0, 0.15);
 }
 
 .modal-overlay {
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out;
 }
 
-.blood-group-badge {
-  background: linear-gradient(135deg, #dc2626, #ef4444);
+.modal-content {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* TNTJ Themed Elements */
+.tntj-gradient {
+  background: linear-gradient(135deg, #E60000 0%, #b30000 100%);
+}
+
+.tntj-green-gradient {
+  background: linear-gradient(135deg, #2D6B27 0%, #1f581d 100%);
+}
+
+.blood-drop {
+  position: relative;
+  display: inline-block;
+}
+
+.blood-drop::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #E60000, #ff3333);
+  border-radius: inherit;
+  z-index: -1;
+  animation: pulse-slow 3s infinite;
+}
+
+/* Eligibility Badges */
+.badge-eligible {
+  background: linear-gradient(135deg, #2D6B27, #22c55e);
   color: white;
-  font-weight: bold;
+  font-weight: 700;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.eligible-badge {
-  background: linear-gradient(135deg, #059669, #10b981);
+.badge-soon {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.not-eligible-badge {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
+.badge-not-eligible {
+  background: linear-gradient(135deg, #6b7280, #9ca3af);
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 8px;
+.badge-blood-group {
+  background: linear-gradient(135deg, #E60000, #dc2626);
+  color: white;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-.status-eligible {
-  background-color: #10b981;
+/* Stats Cards */
+.stat-card {
+  transition: all 0.3s ease;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.1);
 }
 
-.status-not-eligible {
-  background-color: #f59e0b;
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.15);
 }
 
-/* Mobile optimizations */
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Chart Containers */
+.chart-container {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+  box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.12);
+}
+
+/* TNTJ Logo Integration */
+.tntj-logo {
+  max-width: 120px;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+.header-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-bottom: 3px solid #E60000;
+}
+
+/* Touch-friendly buttons for mobile */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading animations */
+.loading-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* QR Code styling */
+.qr-code-container {
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive improvements */
 @media (max-width: 768px) {
   .modal-content {
-    margin: 1rem;
-    max-height: calc(100vh - 2rem);
+    margin: 0.5rem;
+    max-height: calc(100vh - 1rem);
     overflow-y: auto;
   }
   
-  .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  .stat-number {
+    font-size: 2rem;
   }
+  
+  .tntj-logo {
+    max-width: 80px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E60000;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cc0000;
 }
