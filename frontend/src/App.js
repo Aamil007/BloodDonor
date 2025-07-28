@@ -281,80 +281,52 @@ const App = () => {
   );
 };
 
-// Dashboard Component
-const DashboardTab = ({ donors, camps, eligibleDonors, bloodGroupStats }) => (
-  <div className="space-y-6">
-    {/* Statistics Cards */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex items-center">
-          <Users className="w-8 h-8 text-primary-600" />
-          <div className="ml-4">
-            <p className="text-sm font-medium text-gray-600">Total Donors</p>
-            <p className="text-2xl font-bold text-gray-900">{donors.length}</p>
-          </div>
-        </div>
-      </div>
-      
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex items-center">
-          <Heart className="w-8 h-8 text-green-600" />
-          <div className="ml-4">
-            <p className="text-sm font-medium text-gray-600">Eligible Now</p>
-            <p className="text-2xl font-bold text-gray-900">{eligibleDonors.length}</p>
-          </div>
-        </div>
-      </div>
-      
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex items-center">
-          <Calendar className="w-8 h-8 text-blue-600" />
-          <div className="ml-4">
-            <p className="text-sm font-medium text-gray-600">Total Camps</p>
-            <p className="text-2xl font-bold text-gray-900">{camps.length}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {/* Blood Group Distribution */}
-    <div className="bg-white rounded-lg shadow p-6">
-      <h3 className="text-lg font-medium text-gray-900 mb-4">Blood Group Distribution</h3>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {bloodGroupStats.map(stat => (
-          <div key={stat.group} className="text-center p-4 bg-gray-50 rounded-lg">
-            <div className="text-lg font-bold text-primary-600">{stat.group}</div>
-            <div className="text-2xl font-bold text-gray-900">{stat.count}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Eligible Donors */}
-    <div className="bg-white rounded-lg shadow p-6">
-      <h3 className="text-lg font-medium text-gray-900 mb-4">Eligible Donors</h3>
-      {eligibleDonors.length === 0 ? (
-        <p className="text-gray-500">No donors are currently eligible for donation.</p>
-      ) : (
-        <div className="space-y-3">
-          {eligibleDonors.map(donor => (
-            <div key={donor.id} className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
-              <div>
-                <p className="font-medium text-gray-900">{donor.fullName}</p>
-                <p className="text-sm text-gray-600">{donor.bloodGroup} • {donor.mobileNumber}</p>
-              </div>
-              <div className="text-green-600 font-medium">
-                Ready to Donate
-              </div>
-            </div>
-          ))}
-        </div>
+// Navigation Components
+const NavButton = ({ active, onClick, icon, label, count }) => (
+  <button
+    onClick={onClick}
+    className={`py-4 px-1 border-b-2 font-semibold text-sm transition-colors duration-200 ${
+      active
+        ? 'border-tntj-red text-tntj-red'
+        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+    }`}
+  >
+    <span className="flex items-center">
+      {icon}
+      <span className="ml-2">{label}</span>
+      {count !== undefined && (
+        <span className={`ml-2 px-2 py-1 rounded-full text-xs ${
+          active ? 'bg-tntj-red text-white' : 'bg-gray-200 text-gray-600'
+        }`}>
+          {count}
+        </span>
       )}
-    </div>
-  </div>
+    </span>
+  </button>
 );
 
-// Donors Tab Component (will be continued in next file)
+const MobileNavButton = ({ active, onClick, icon, label, count }) => (
+  <button
+    onClick={onClick}
+    className={`w-full flex items-center px-4 py-3 rounded-lg font-medium text-sm transition-all duration-200 ${
+      active
+        ? 'bg-tntj-red text-white'
+        : 'text-gray-700 hover:bg-gray-100'
+    }`}
+  >
+    {icon}
+    <span className="ml-3 flex-1 text-left">{label}</span>
+    {count !== undefined && (
+      <span className={`px-2 py-1 rounded-full text-xs ${
+        active ? 'bg-white bg-opacity-20 text-white' : 'bg-gray-200 text-gray-600'
+      }`}>
+        {count}
+      </span>
+    )}
+  </button>
+);
+
+// Enhanced Donors Tab Component
 const DonorsTab = ({ 
   donors, 
   showAddDonor, 
@@ -369,15 +341,18 @@ const DonorsTab = ({
   filterBloodGroup,
   setFilterBloodGroup
 }) => (
-  <div className="space-y-6">
+  <div className="space-y-6 animate-fade-in">
     {/* Header with Add Button and Filter */}
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <h2 className="text-2xl font-bold text-gray-900">Donors ({donors.length})</h2>
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white rounded-xl p-6 shadow-card">
+      <div>
+        <h2 className="text-2xl font-bold text-tntj-black mb-2">Blood Donors</h2>
+        <p className="text-gray-600">Manage and track your donor database</p>
+      </div>
       <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
         <select
           value={filterBloodGroup}
           onChange={(e) => setFilterBloodGroup(e.target.value)}
-          className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent transition-all duration-200"
         >
           <option value="">All Blood Groups</option>
           {bloodGroups.map(group => (
@@ -386,32 +361,72 @@ const DonorsTab = ({
         </select>
         <button
           onClick={() => setShowAddDonor(true)}
-          className="flex items-center px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
+          className="flex items-center px-6 py-3 tntj-gradient text-white rounded-xl hover:opacity-90 transition-all duration-200 shadow-tntj font-semibold"
         >
-          <Plus className="w-4 h-4 mr-2" />
+          <Plus className="w-5 h-5 mr-2" />
           Add Donor
         </button>
       </div>
     </div>
 
-    {/* Donors List */}
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {donors.map(donor => (
-        <DonorCard
-          key={donor.id}
-          donor={donor}
-          calculateRemainingDays={calculateRemainingDays}
-          onEdit={setEditingDonor}
-          onDelete={deleteDonor}
-        />
-      ))}
+    {/* Enhanced Stats Row */}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="bg-white rounded-xl p-4 shadow-card text-center">
+        <div className="text-2xl font-bold text-tntj-black">{donors.length}</div>
+        <div className="text-sm text-gray-600">Total Donors</div>
+      </div>
+      <div className="bg-white rounded-xl p-4 shadow-card text-center">
+        <div className="text-2xl font-bold text-success-600">
+          {donors.filter(d => calculateRemainingDays(d.lastDonationDate) === 0).length}
+        </div>
+        <div className="text-sm text-gray-600">Eligible Now</div>
+      </div>
+      <div className="bg-white rounded-xl p-4 shadow-card text-center">
+        <div className="text-2xl font-bold text-warning-600">
+          {donors.filter(d => {
+            const days = calculateRemainingDays(d.lastDonationDate);
+            return days > 0 && days <= 15;
+          }).length}
+        </div>
+        <div className="text-sm text-gray-600">Soon Eligible</div>
+      </div>
+      <div className="bg-white rounded-xl p-4 shadow-card text-center">
+        <div className="text-2xl font-bold text-gray-600">
+          {donors.filter(d => calculateRemainingDays(d.lastDonationDate) > 15).length}
+        </div>
+        <div className="text-sm text-gray-600">Waiting</div>
+      </div>
     </div>
 
-    {donors.length === 0 && (
-      <div className="text-center py-12">
+    {/* Donors Grid */}
+    {donors.length === 0 ? (
+      <div className="text-center py-16 bg-white rounded-xl shadow-card">
         <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-        <p className="text-gray-500 text-lg">No donors found</p>
-        <p className="text-gray-400">Add your first donor to get started</p>
+        <p className="text-gray-500 text-lg mb-2">No donors found</p>
+        <p className="text-gray-400 mb-6">
+          {filterBloodGroup 
+            ? `No donors with blood group ${filterBloodGroup}` 
+            : 'Add your first donor to get started'
+          }
+        </p>
+        <button
+          onClick={() => setShowAddDonor(true)}
+          className="px-6 py-3 tntj-gradient text-white rounded-xl hover:opacity-90 transition-all duration-200"
+        >
+          Add First Donor
+        </button>
+      </div>
+    ) : (
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {donors.map(donor => (
+          <EnhancedDonorCard
+            key={donor.id}
+            donor={donor}
+            calculateRemainingDays={calculateRemainingDays}
+            onEdit={setEditingDonor}
+            onDelete={deleteDonor}
+          />
+        ))}
       </div>
     )}
 
@@ -430,5 +445,4 @@ const DonorsTab = ({
   </div>
 );
 
-// Continue with remaining components...
 export default App;
