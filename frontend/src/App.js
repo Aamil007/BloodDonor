@@ -17,6 +17,7 @@ const App = () => {
   const [showAddCamp, setShowAddCamp] = useState(false);
   const [editingDonor, setEditingDonor] = useState(null);
   const [filterBloodGroup, setFilterBloodGroup] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Blood group options
   const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
