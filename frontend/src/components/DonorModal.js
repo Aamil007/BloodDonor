@@ -93,93 +93,107 @@ const DonorModal = ({ donor, bloodGroups, onSave, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-overlay">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full modal-content">
-        {/* Header */}
-        <div className="flex justify-between items-center p-6 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">
-            {donor ? 'Edit Donor' : 'Add New Donor'}
-          </h3>
+      <div className="bg-white rounded-xl shadow-xl max-w-lg w-full modal-content">
+        {/* Enhanced Header */}
+        <div className="flex justify-between items-center p-6 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-gray-100 rounded-t-xl">
+          <div>
+            <h3 className="text-xl font-bold text-tntj-black">
+              {donor ? 'Edit Donor' : 'Add New Donor'}
+            </h3>
+            <p className="text-sm text-gray-600 mt-1">
+              {donor ? 'Update donor information' : 'Add a new blood donor to the system'}
+            </p>
+          </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 hover:text-gray-600 transition-colors p-2 hover:bg-white rounded-full"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        {/* Enhanced Form */}
+        <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Full Name */}
           <div>
-            <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-              <User className="w-4 h-4 mr-2" />
+            <label className="flex items-center text-sm font-semibold text-tntj-black mb-3">
+              <User className="w-4 h-4 mr-2 text-tntj-red" />
               Full Name *
             </label>
             <input
               type="text"
               value={formData.fullName}
               onChange={(e) => handleChange('fullName', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                errors.fullName ? 'border-red-300' : 'border-gray-300'
+              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent transition-all duration-200 ${
+                errors.fullName ? 'border-red-300 bg-red-50' : 'border-gray-200 hover:border-gray-300'
               }`}
-              placeholder="Enter full name"
+              placeholder="Enter donor's full name"
             />
             {errors.fullName && (
-              <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>
+              <p className="text-red-500 text-xs mt-2 flex items-center">
+                <span className="w-1 h-1 bg-red-500 rounded-full mr-2"></span>
+                {errors.fullName}
+              </p>
             )}
           </div>
 
           {/* Primary Mobile */}
           <div>
-            <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-              <Phone className="w-4 h-4 mr-2" />
+            <label className="flex items-center text-sm font-semibold text-tntj-black mb-3">
+              <Phone className="w-4 h-4 mr-2 text-tntj-red" />
               Primary Mobile Number *
             </label>
             <input
               type="tel"
               value={formData.mobileNumber}
               onChange={(e) => handleChange('mobileNumber', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                errors.mobileNumber ? 'border-red-300' : 'border-gray-300'
+              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent transition-all duration-200 ${
+                errors.mobileNumber ? 'border-red-300 bg-red-50' : 'border-gray-200 hover:border-gray-300'
               }`}
               placeholder="10-digit mobile number"
             />
             {errors.mobileNumber && (
-              <p className="text-red-500 text-xs mt-1">{errors.mobileNumber}</p>
+              <p className="text-red-500 text-xs mt-2 flex items-center">
+                <span className="w-1 h-1 bg-red-500 rounded-full mr-2"></span>
+                {errors.mobileNumber}
+              </p>
             )}
           </div>
 
           {/* Secondary Mobile */}
           <div>
-            <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-              <Phone className="w-4 h-4 mr-2" />
+            <label className="flex items-center text-sm font-semibold text-tntj-black mb-3">
+              <Phone className="w-4 h-4 mr-2 text-gray-500" />
               Secondary Mobile Number
             </label>
             <input
               type="tel"
               value={formData.secondaryNumber}
               onChange={(e) => handleChange('secondaryNumber', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                errors.secondaryNumber ? 'border-red-300' : 'border-gray-300'
+              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent transition-all duration-200 ${
+                errors.secondaryNumber ? 'border-red-300 bg-red-50' : 'border-gray-200 hover:border-gray-300'
               }`}
               placeholder="10-digit mobile number (optional)"
             />
             {errors.secondaryNumber && (
-              <p className="text-red-500 text-xs mt-1">{errors.secondaryNumber}</p>
+              <p className="text-red-500 text-xs mt-2 flex items-center">
+                <span className="w-1 h-1 bg-red-500 rounded-full mr-2"></span>
+                {errors.secondaryNumber}
+              </p>
             )}
           </div>
 
           {/* Blood Group */}
           <div>
-            <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-              <Droplet className="w-4 h-4 mr-2" />
+            <label className="flex items-center text-sm font-semibold text-tntj-black mb-3">
+              <Droplet className="w-4 h-4 mr-2 text-tntj-red" />
               Blood Group *
             </label>
             <select
               value={formData.bloodGroup}
               onChange={(e) => handleChange('bloodGroup', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-                errors.bloodGroup ? 'border-red-300' : 'border-gray-300'
+              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent transition-all duration-200 ${
+                errors.bloodGroup ? 'border-red-300 bg-red-50' : 'border-gray-200 hover:border-gray-300'
               }`}
             >
               <option value="">Select blood group</option>
@@ -188,14 +202,17 @@ const DonorModal = ({ donor, bloodGroups, onSave, onClose }) => {
               ))}
             </select>
             {errors.bloodGroup && (
-              <p className="text-red-500 text-xs mt-1">{errors.bloodGroup}</p>
+              <p className="text-red-500 text-xs mt-2 flex items-center">
+                <span className="w-1 h-1 bg-red-500 rounded-full mr-2"></span>
+                {errors.bloodGroup}
+              </p>
             )}
           </div>
 
           {/* Last Donation Date */}
           <div>
-            <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-              <Calendar className="w-4 h-4 mr-2" />
+            <label className="flex items-center text-sm font-semibold text-tntj-black mb-3">
+              <Calendar className="w-4 h-4 mr-2 text-tntj-green" />
               Last Donation Date
             </label>
             <input
@@ -203,19 +220,19 @@ const DonorModal = ({ donor, bloodGroups, onSave, onClose }) => {
               value={formData.lastDonationDate}
               onChange={(e) => handleChange('lastDonationDate', e.target.value)}
               max={new Date().toISOString().split('T')[0]}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tntj-red focus:border-transparent hover:border-gray-300 transition-all duration-200"
             />
-            <p className="text-xs text-gray-500 mt-1">
-              Leave empty if this is a new donor
+            <p className="text-xs text-gray-500 mt-2 bg-gray-50 p-2 rounded-lg">
+              💡 Leave empty if this is a new donor or first-time donation
             </p>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex space-x-3 pt-4 border-t border-gray-200">
+          {/* Enhanced Action Buttons */}
+          <div className="flex space-x-3 pt-6 border-t border-gray-200">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+              className="flex-1 px-4 py-3 text-gray-700 border-2 border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 font-medium"
               disabled={loading}
             >
               Cancel
@@ -223,9 +240,9 @@ const DonorModal = ({ donor, bloodGroups, onSave, onClose }) => {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-3 tntj-gradient text-white rounded-xl hover:opacity-90 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-tntj"
             >
-              {loading ? 'Saving...' : (donor ? 'Update' : 'Add Donor')}
+              {loading ? 'Saving...' : (donor ? 'Update Donor' : 'Add Donor')}
             </button>
           </div>
         </form>
