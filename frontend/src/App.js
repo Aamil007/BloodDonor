@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { db } from './firebase';
 import { collection, addDoc, getDocs, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { Plus, Users, Calendar, Heart, Phone, Edit, Trash2, Filter } from 'lucide-react';
+import DonorCard from './components/DonorCard';
+import DonorModal from './components/DonorModal';
+import CampsTab from './components/CampsTab';
 import './App.css';
 
 const App = () => {
