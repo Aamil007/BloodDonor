@@ -142,73 +142,108 @@ const App = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center">
-          <Heart className="w-12 h-12 text-primary-600 mx-auto mb-4 animate-pulse" />
-          <p className="text-lg text-gray-600">Loading TNTJ Kanchi Blood...</p>
+          <img 
+            src="https://customer-assets.emergentagent.com/job_lifeflow-donors/artifacts/kb65wtzh_image.png" 
+            alt="TNTJ Medical Wing Logo" 
+            className="w-32 h-32 mx-auto mb-6 loading-pulse"
+          />
+          <Heart className="w-8 h-8 text-tntj-red mx-auto mb-4 animate-pulse" />
+          <p className="text-xl font-bold text-tntj-black">TNTJ Kanchi Blood</p>
+          <p className="text-sm text-gray-600 mt-2">Loading donor management system...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      {/* Enhanced Header */}
+      <header className="header-gradient shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
-              <Heart className="w-8 h-8 text-primary-600 mr-3" />
-              <h1 className="text-xl font-bold text-gray-900">TNTJ Kanchi Blood</h1>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_lifeflow-donors/artifacts/kb65wtzh_image.png" 
+                alt="TNTJ Medical Wing Logo" 
+                className="tntj-logo mr-4"
+              />
+              <div>
+                <h1 className="text-xl font-bold text-tntj-black">TNTJ Kanchi Blood</h1>
+                <p className="text-sm text-gray-600">Blood Donor Management System</p>
+              </div>
             </div>
+            
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden touch-target p-2 text-gray-600 hover:text-tntj-red transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-8">
-            <button
+      {/* Enhanced Navigation */}
+      <nav className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex space-x-8">
+            <NavButton
+              active={activeTab === 'dashboard'}
               onClick={() => setActiveTab('dashboard')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'dashboard'
-                  ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              <Users className="w-4 h-4 inline mr-2" />
-              Dashboard
-            </button>
-            <button
+              icon={<Users className="w-4 h-4" />}
+              label="Dashboard"
+            />
+            <NavButton
+              active={activeTab === 'donors'}
               onClick={() => setActiveTab('donors')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'donors'
-                  ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              <Heart className="w-4 h-4 inline mr-2" />
-              Donors
-            </button>
-            <button
+              icon={<Heart className="w-4 h-4" />}
+              label="Donors"
+              count={donors.length}
+            />
+            <NavButton
+              active={activeTab === 'camps'}
               onClick={() => setActiveTab('camps')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'camps'
-                  ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              <Calendar className="w-4 h-4 inline mr-2" />
-              Camps
-            </button>
+              icon={<Calendar className="w-4 h-4" />}
+              label="Camps"
+              count={camps.length}
+            />
           </div>
+          
+          {/* Mobile Navigation */}
+          {mobileMenuOpen && (
+            <div className="md:hidden py-4 space-y-2">
+              <MobileNavButton
+                active={activeTab === 'dashboard'}
+                onClick={() => { setActiveTab('dashboard'); setMobileMenuOpen(false); }}
+                icon={<Users className="w-5 h-5" />}
+                label="Dashboard"
+              />
+              <MobileNavButton
+                active={activeTab === 'donors'}
+                onClick={() => { setActiveTab('donors'); setMobileMenuOpen(false); }}
+                icon={<Heart className="w-5 h-5" />}
+                label="Donors"
+                count={donors.length}
+              />
+              <MobileNavButton
+                active={activeTab === 'camps'}
+                onClick={() => { setActiveTab('camps'); setMobileMenuOpen(false); }}
+                icon={<Calendar className="w-5 h-5" />}
+                label="Camps"
+                count={camps.length}
+              />
+            </div>
+          )}
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === 'dashboard' && (
-          <DashboardTab 
+          <EnhancedDashboard
             donors={donors} 
             camps={camps} 
             eligibleDonors={eligibleDonors}
